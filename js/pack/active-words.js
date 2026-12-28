@@ -60,6 +60,12 @@ export const SHORT_STEM = [
   { w: "fiók", part: "i" }, { w: "fióka", part: "i" }, { w: "dió", part: "i" }, { w: "fiú", part: "i" }, { w: "rigó", part: "i" },
   { w: "kunyhó", part: "u" }, { w: "pulóver", part: "u" }, { w: "papír", part: "a" }, { w: "radír", part: "a" }, { w: "boríték", part: "o" },
   { w: "kerítés", part: "e" }, { w: "múzeum", part: "e" }, { w: "tojás", part: "o" }, { w: "juhász", part: "u" }, { w: "gurul", part: "u" },
+
+  { w: "pillanat", part: "i" }, { w: "villamos", part: "i" }, { w: "bivaly", part: "i" }, { w: "dinnye", part: "i" }, { w: "dunna", part: "u" },
+  { w: "puttony", part: "u" }, { w: "pulyka", part: "u" }, { w: "lyuk", part: "u" }, { w: "csuklya", part: "u" }, { w: "suttog", part: "u" },
+  { w: "guggol", part: "u" }, { w: "fullad", part: "u" }, { w: "szunnyad", part: "u" }, { w: "függöny", part: "ü" }, { w: "fürj", part: "ü" },
+  { w: "füllent", part: "ü" }, { w: "bükkfa", part: "ü" }, { w: "zümmög", part: "ü" }, { w: "összeg", part: "ö" }, { w: "könny", part: "ö" },
+  { w: "tejföl", part: "ö" },
 ];
 const SHORT_OF = { á: "a", é: "e", í: "i", ó: "o", ő: "ö", ú: "u", ű: "ü" };
 const LONG_OF = Object.fromEntries(Object.entries(SHORT_OF).map(([l, s]) => [s, l]));

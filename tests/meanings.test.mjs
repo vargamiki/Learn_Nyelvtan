@@ -36,7 +36,7 @@ for (const [g, list] of Object.entries(VOWEL_GROUPS)) for (const w of list) for 
   assert.ok(t.rule.startsWith(KIND[g]) && t.hint === t.rule, `${g}/${w}: miért-címke`);
   if (level === 2) assert.ok(t.answer.options.length >= 2 && t.answer.options.includes(it.part));
 }
-// rövid helyes válasz is van (nem kitalálható): a szavak kb. negyedénél a kérdezett rész rövid (jelenleg 81/308)
+// rövid helyes válasz is van (nem kitalálható): a szavak kb. harmadánál a kérdezett rész rövid (jelenleg 102/329)
 const askedParts = Object.entries(VOWEL_GROUPS).flatMap(([g, list]) => list.map(w => vowelItem(g, w).part));
 const short = askedParts.filter(part => !/[áéíóőúű]/.test(part)).length / askedParts.length;
 assert.ok(short > 0.2 && short < 0.5, `a rövid válaszok aránya ${short.toFixed(2)}`);
