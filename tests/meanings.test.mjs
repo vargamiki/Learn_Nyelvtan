@@ -36,9 +36,10 @@ for (const [g, list] of Object.entries(VOWEL_GROUPS)) for (const w of list) for 
   assert.ok(t.rule.startsWith(KIND[g]) && t.hint === t.rule, `${g}/${w}: miért-címke`);
   if (level === 2) assert.ok(t.answer.options.length >= 2 && t.answer.options.includes(it.part));
 }
-// rövid helyes válasz is van (nem kitalálható): a csoportok kb. 40%-a rövid
-const short = ["stemShort", "enduuShort", "endul"].reduce((a, g) => a + 1, 0) / Object.keys(VOWEL_GROUPS).length;
-assert.ok(short > 0.35 && short < 0.5);
+// rövid helyes válasz is van (nem kitalálható): a szavak kb. negyedénél a kérdezett rész rövid (jelenleg 81/308)
+const askedParts = Object.entries(VOWEL_GROUPS).flatMap(([g, list]) => list.map(w => vowelItem(g, w).part));
+const short = askedParts.filter(part => !/[áéíóőúű]/.test(part)).length / askedParts.length;
+assert.ok(short > 0.2 && short < 0.5, `a rövid válaszok aránya ${short.toFixed(2)}`);
 assert.ok(VOWEL_GROUPS.stemShort.length >= 25, "elég rövid ellenpélda");
 // régi témaazonosítók és sima szavak (ismétlésből) is működnek
 for (const [topic, sub] of [["endit", "tanít"], ["endoo", "cipő"], ["vowel", "ujj"], ["enduu", null]]) assert.equal(PACK.makeTask({ topic, sub, level: 1 }, makeRng(1), user).topic, "vowel");
