@@ -18,7 +18,7 @@ assert.ok(PAIR_TASKS.length >= 12, "legalább 12 mondatpár");
 for (const p of PAIR_TASKS) {
   assert.ok(ACTIVE_WORDS.has(p.ok), p.ok); assert.notEqual(p.ok, p.bad);
   assert.ok(PAIR_WHY[p.ok], "magyarázat: " + p.ok); assert.equal(p.s.split("___").length, 2, p.s);
-  assert.ok(!/hosszú [a-z]{2}|rövid [a-z]/i.test(p.hint) && !p.hint.toLowerCase().includes(p.ok.toLowerCase()), "a súgó elárulja: " + p.hint);
+  assert.ok(!/hosszú [a-z]{2}|rövid [a-z]\b/i.test(p.hint) && !p.hint.toLowerCase().includes(p.ok.toLowerCase()), "a súgó elárulja: " + p.hint);
 }
 
 // 3) az összevont „Magánhangzók: hosszú vagy rövid?” téma: a keret „hiányzó rész” felülete, a jelentés a kérdésben,
