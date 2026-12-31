@@ -26,10 +26,6 @@ body.theme-light { --ink: #1e293b; --sky: #334155; color: var(--ink); }
 .word-opts { grid-template-columns: 1fr 1fr; }
 .word-opts .opt { font-size: 24px; padding: 14px 12px; }
 .big-word { font-size: 26px; }
-.typeinp { font: inherit; font-size: 28px; font-weight: 800; text-align: center; width: 100%; max-width: 420px; padding: 12px; margin: 14px auto; display: block; border-radius: 16px; border: 3px solid var(--line); }
-.typeinp:focus { outline: none; border-color: var(--pri2); }
-.typeinp.wrong { border-color: var(--bad); background: var(--badbg); animation: shake .4s; }
-.typeinp.right { border-color: var(--ok); background: var(--okbg); }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 /* betűkirakó */
 /* szótagolás */
